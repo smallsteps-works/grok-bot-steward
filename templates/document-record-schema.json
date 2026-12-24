@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/smallsteps-works/grok-bot-steward/templates/document-record-schema.json",
+  "title": "Steward Document Record",
+  "description": "Structured tracking record saved for every document. Identifiers are stored as last 4 digits only.",
+  "type": "object",
+  "required": [
+    "doc_id",
+    "sha256_original",
+    "received_at",
+    "processed_at",
+    "channel",
+    "entity",
+    "issuer",
+    "doc_type",
+    "category",
+    "required_action",
+    "status",
+    "precis",
+    "encrypted"
+  ],
+  "properties": {
+    "doc_id": {
+      "type": "string",
+      "pattern": "^DOC-[0-9]{8}-[0-9]{3}$"
+    },
+    "sha256_original": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sha256_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "received_at": {
+      "type": "string",
+      "description": "ISO 8601 with UTC offset"
+    },
+    "document_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "processed_at": {
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "photo",
+        "scan",
+        "pdf",
+        "email",
+        "portal",
+        "screenshot",
+        "other"
+      ]
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Email message ID, portal name, or intake note"
+    },
+    "entity": {
+      "type": "string",
+      "description": "Personal, a business entity, or another household member's records"
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "addressee": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "doc_type": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "description": "Numbered filing category, e.g. '07 - Vehicles_and_Registrations'"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "key_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "last4": {
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        "required": [
+          "label",
+          "last4"
+        ]
+      }
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": "USD"
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "response_deadline": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "required_action": {
+      "enum": [
+        "none",
+        "pay",
+        "respond",
+        "sign",
+        "renew",
+        "submit",
+        "schedule",
+        "review",
+        "keep_for_records",
+        "other"
+      ]
+    },
+    "action_taken": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "action_taken_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "received",
+        "filed",
+        "action_prepared",
+        "awaiting_approval",
+        "waiting_on_other_party",
+        "done",
+        "no_action_needed",
+        "suspense"
+      ]
+    },
+    "follow_up": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "schedule": {
+          "type": "string"
+        },
+        "next_check": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "resolved_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "properties": {
+        "filed_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cloud_link": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "linked_existing_archive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "encrypted": {
+      "type": "boolean"
+    },
+    "precis": {
+      "type": "string",
+      "description": "One plain sentence: what the document is and what was or needs to be done"
+    },
+    "related_docs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner_bot": {
+      "type": "string",
+      "default": "Steward"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

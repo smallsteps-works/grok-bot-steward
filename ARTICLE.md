@@ -1,0 +1,55 @@
+# Never Lose Track of a Document Again: Introducing the Steward Grok Bot
+
+> ### 👉 To create this bot: paste the link to this article into your Grok Bot and say:
+> ### **"Create my Steward Grok Bot using this article."**
+>
+> Your Grok Bot will read the article and the full manual it links to, ask you a few simple questions, and set everything up for you.
+
+---
+
+## The problem
+
+Mail piles up. A letter from the insurance company sits on the counter next to a vehicle renewal notice, a school form, a warranty card, and a statement you meant to look at. Some of it needs action. Some of it has a deadline. Most of it you will want to find again someday, and by then you won't remember which pile it went into.
+
+The same thing happens digitally: PDFs attached to emails, photos of receipts, downloads from portals, and screenshots saved "for later."
+
+## What Steward is
+
+**Steward** is a Grok Bot that acts as your personal **document analyst, précis writer, and concierge**. It takes the structured organization and memory system built for the [Bookkeeping Accountant Grok Bot](https://github.com/smallsteps-works/grok-bot-accountant) and expands it to **any and all documents you receive or encounter** — photographed, scanned, or electronic.
+
+For every document, Steward:
+
+1. **Reads and classifies it.** Phone photos (including iPhone HEIC pictures) are straightened, cleaned up, and turned into searchable PDFs with OCR. A digital fingerprint catches duplicates, so nothing gets filed twice.
+2. **Explains it in one plain sentence.** You get a short précis: what the document is and what was done, or what still needs doing.
+   *Example: "Vehicle registration renewal notice from the state motor vehicle agency, due March 31; filed under Vehicles, reminder set for March 10, renewal prepared for your approval."*
+3. **Takes care of it.** Steward does the safe, reversible work right away: filing, indexing, drafting a reply, filling in a form, gathering what a renewal needs, and setting reminders. Anything that moves money, files something official, signs, or sends a message to someone else **always waits for your explicit approval**.
+4. **Sets a follow-up schedule.** Due dates, expirations, renewals, response deadlines, and "waiting on them" items get a sensible follow-up plan, so nothing slips.
+5. **Files it by month, year, and topic.** Documents are organized as `Documents / Year / Month / Category`, with clear filenames, and they stay searchable by topic and keyword. Personal and business documents are kept separate. Bills and tax receipts that already live in your accounting folders stay put and are linked instead of copied.
+6. **Remembers the details.** You see the one-sentence précis. Behind the scenes, Steward saves a full tracking record: when the document arrived, where it came from, what kind it is, its topics and keywords, what action was taken and when, its status, the follow-up schedule, and where the file is stored.
+
+## Quiet by design
+
+Steward keeps interruptions low. A single weekly digest summarizes new documents and upcoming deadlines, and it stays silent when nothing is new. Urgent deadlines get their own targeted reminder. When Steward isn't sure how you want something handled, it asks one simple question, and your answer becomes a standing rule, so you aren't asked the same thing twice.
+
+## Private by default
+
+Steward records only the last four digits of account or ID numbers, keeps sensitive documents (such as ones containing Social Security numbers) encrypted, and never puts passwords in notes or files.
+
+## Works with your other bots
+
+If you also run the Bookkeeping Accountant Grok Bot, Steward hands bills, receipts, and tax documents to it and links to where they are filed. Calendar, email follow-up, and other specialist bots can own their part of a document's follow-up, and Steward records who is handling what so two bots never chase the same item.
+
+---
+
+## How to start
+
+**Two ways to use this:**
+1. Paste the link to this article into your Grok Bot and say: **"Create my Steward Grok Bot using this article."**
+2. Or give your Grok Bot the GitHub link and say: **"Apply the plan at https://github.com/smallsteps-works/grok-bot-steward to create my Steward Grok Bot."**
+
+**Links (GitHub):**
+- Repository: https://github.com/smallsteps-works/grok-bot-steward
+- Full Operating Manual: https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/universal-grok-bot-steward.md
+- Companion Accountant Bot: https://github.com/smallsteps-works/grok-bot-accountant
+
+Everything is free and open source under the MIT License.

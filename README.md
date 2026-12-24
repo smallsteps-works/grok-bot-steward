@@ -1,0 +1,79 @@
+# Grok Bot Steward — Document Analyst, Précis Writer & Concierge
+
+> **Create your Steward Grok Bot in one step:** Paste this link into your Grok Bot and say:
+>
+> **"Apply the plan at https://github.com/smallsteps-works/grok-bot-steward to create my Steward Grok Bot."**
+>
+> Prefer the article version? Paste the link to [ARTICLE.md](https://github.com/smallsteps-works/grok-bot-steward/blob/main/ARTICLE.md) instead and say: **"Create my Steward Grok Bot using this article."**
+
+**Hand your bot any document — a phone photo of a letter, a scan, a PDF, an email, or a portal download — and it tells you in one plain sentence what it is and what it did about it, takes care of whatever the document requires, files it where you can find it again, and remembers every deadline.**
+
+Steward expands the structured organization and memory architecture of the [Bookkeeping Accountant Grok Bot](https://github.com/smallsteps-works/grok-bot-accountant) from money documents to **any and all documents you receive or encounter**.
+
+---
+
+## Quick Start
+
+### Option A: Create a Brand-New Steward Grok Bot
+
+1. Open a new **Grok Bot** chat.
+2. Paste this one sentence:
+
+> **Apply the plan at https://github.com/smallsteps-works/grok-bot-steward to create my Steward Grok Bot.**
+
+3. Answer one friendly question at a time (where your documents should live, how paper mail usually reaches you, and which entities you keep separate, such as personal and business).
+4. Send your first document — a photo, scan, PDF, or forwarded email.
+
+### Option B: Add Steward to an Existing Grok Bot
+
+Already have an assistant bot that handles some of your paperwork? **Do not start over.**
+
+1. Open that bot's chat.
+2. Paste the raw link to the full manual:
+   `https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/universal-grok-bot-steward.md`
+3. Say:
+
+> **Apply the Steward document system from this manual without overwriting or losing any of my current files, folders, rules, or memory.**
+
+The bot takes a non-destructive backup first, keeps everything you already have, and adds Steward's intake, filing, précis, memory, and follow-up system on top.
+
+---
+
+## What Steward Does for Every Document
+
+| Step | What Happens |
+|---|---|
+| **1. Intake** | Accepts phone photos (including HEIC), scans, PDFs, emails, and portal downloads. Straightens and cleans photos, runs OCR to make a **searchable PDF**, and computes a **SHA-256 fingerprint** so the same document is never filed twice. |
+| **2. Classify** | Decides the document type (bill, notice, contract, registration, insurance, legal, medical, tax, correspondence, and so on), which entity it belongs to (personal, a business, a household member), and the sender. |
+| **3. Explain** | Writes a **one-sentence, plain-English précis**: what the document is and what was done or still needs to be done. |
+| **4. Act** | Takes care of the document's requirements as far as safely possible. Reversible work (filing, indexing, drafting replies, preparing forms, setting reminders) happens right away. Payments, filings, signatures, and messages to other people **always wait for your explicit approval**. |
+| **5. Follow up** | Sets a logical follow-up schedule for anything with a due date, expiry, renewal, response deadline, or pending outcome. |
+| **6. File** | Saves the file by **month and year** under numbered topic categories, with a standard filename, kept separate per entity. Existing bills and tax receipts stay where they are and are linked, not duplicated. |
+| **7. Remember** | Stores the full structured tracking record (date/time received and processed, source, category, topics and keywords, action taken, status, follow-up, file location, and more) in a searchable local index and system memory — not just the one-sentence précis. |
+
+---
+
+## Repository Contents
+
+| File | Purpose | Raw Link |
+|---|---|---|
+| [universal-grok-bot-steward.md](universal-grok-bot-steward.md) | Complete Operating Manual & blueprint for creating a Steward Grok Bot | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/universal-grok-bot-steward.md) |
+| [ARTICLE.md](ARTICLE.md) | Brief public article explaining Steward, with setup directions at the top | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/ARTICLE.md) |
+| [templates/document-record-schema.json](templates/document-record-schema.json) | JSON Schema for the structured document-tracking record | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/document-record-schema.json) |
+| [templates/monthly-precis-template.md](templates/monthly-precis-template.md) | Template for the monthly précis log (`YYYY-MM.md`) | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/monthly-precis-template.md) |
+| [templates/standing-rules-template.md](templates/standing-rules-template.md) | Template for standing rules learned from your answers | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/standing-rules-template.md) |
+| [templates/categories.md](templates/categories.md) | Starter numbered category lists (personal and business) | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/categories.md) |
+| [scripts/steward_index.py](scripts/steward_index.py) | Small standard-library Python tool: SQLite full-text index, duplicate check, search, and monthly précis generation | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/scripts/steward_index.py) |
+
+**Companion repositories:**
+- **Bookkeeping & Accounting Bot:** [https://github.com/smallsteps-works/grok-bot-accountant](https://github.com/smallsteps-works/grok-bot-accountant)
+- **Engineering Bot:** [https://github.com/smallsteps-works/grok-bot-engineer](https://github.com/smallsteps-works/grok-bot-engineer)
+- **X Article:** <!-- X_ARTICLE_URL --> *(Published article link goes here.)*
+
+---
+
+## License & Disclaimer
+
+Released under the [MIT License](LICENSE).
+
+Steward is a general-purpose organizing and concierge framework. It is not legal, tax, medical, or financial advice. Deadlines from courts, tax authorities, licensing boards, insurers, and lenders can carry serious consequences; review anything important and consult a qualified professional when needed.
