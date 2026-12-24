@@ -151,17 +151,33 @@ Choose one of three clean options, simplest first:
 1. **Cloud-synced folder + event trigger (recommended, no local scripts).**
    - Point the scanner preset directly into the cloud-synced `Documents / 00 Inbox` folder (Google Drive for desktop, OneDrive, or Dropbox).
    - Set up a Grok Bot routine that runs when a new file appears in `00 Inbox` (an event-triggered routine where available), with a scheduled sweep as a fallback.
-   - When triggered, Steward downloads the new file, runs intake (Section 2.3), classifies, files, and sends the one-sentence précis, then moves the processed file out of `00 Inbox` so it is not processed twice. The SHA-256 duplicate check is a second safeguard.
+   - When triggered, Steward downloads the new file, runs intake (Section 2.3), classifies, files, and sends the one-sentence précis, then removes the processed intake copy from `00 Inbox` (cloud trash, recoverable) so it is not processed twice and the inbox stays empty. The SHA-256 duplicate check is a second safeguard.
 
 2. **Local OS folder watcher → bot email listener (near-instant, works anywhere).**
    - Watch a local `Scan to Grok Bot` folder with OS-native automation: macOS Folder Actions or a `launchd` agent with `WatchPaths`; Windows Task Scheduler or PowerShell `FileSystemWatcher`; Linux `systemd.path` or `inotifywait`.
    - When a new PDF is complete (wait until the file size stops changing), the watcher emails it to the bot's own inbox address (if the bot has its own email inbox turned on).
-   - A Grok Bot email-listener routine fires within seconds; Steward saves the attachment, processes it, and replies in chat with the précis. Then move the local file into a `Processed/` subfolder.
+   - A Grok Bot email-listener routine fires within seconds; Steward saves the attachment, processes it, and replies in chat with the précis. After receipt is confirmed, delete the local file from the folder (Shared-PC Ephemeral Folder Rule below).
 
 3. **Local OS folder watcher → Grok Bot webhook routine.**
    - Watch the local `Scan to Grok Bot` folder the same way, and have the watcher send an authenticated POST to a Grok Bot webhook routine.
-   - Steward wakes immediately, pulls the new scan from the connected computer (or the synced path), and processes it automatically, moving processed files into `Processed/` so nothing fires twice.
+   - Steward wakes immediately, pulls the new scan from the connected computer (or the synced path), and processes it automatically; after receipt is confirmed, it deletes the local file from the folder (Shared-PC Ephemeral Folder Rule below) so nothing fires twice and nothing is left on disk.
    - Keep the webhook secret in the operating system's credential store or the user's Vault, never in plain-text scripts or notes.
+
+#### Shared-PC Ephemeral Folder Rule (immediate upload and delete)
+Do **not** keep a `Processed/` subfolder, and do not leave scanned files sitting on the local computer.
+
+1. **Detect completion:** as soon as a new scan finishes writing to the `Scan to Grok Bot` folder (the file size stops changing and any write lock is released), the watcher acts immediately.
+2. **Upload to the active user:** it uploads or transfers the file to the Grok Bot of the user who is **currently logged in** on that computer.
+3. **Verify receipt:** it confirms the transfer succeeded, for example by a confirmed copy on the receiving side, a matching checksum (SHA-256), or a successful (2xx) response.
+4. **Delete immediately:** only after receipt is confirmed, it **deletes the local file from the folder**. It does not move it to a local archive, `Processed/` folder, or the recycle bin/trash.
+
+**Why:** on a shared family or office PC, when one person logs out of Grok Bot and another logs in, the same `Scan to Grok Bot` scanner button and folder serve whichever Grok Bot is currently logged in, with no leftover documents from the previous user sitting on disk.
+
+**Safety:**
+- Delete the local file only **after** upload or transfer is confirmed.
+- If the computer is offline or the upload fails, retry briefly (for example, 3 attempts over a few minutes). If it still fails, alert the active user rather than silently dropping the scan, and keep the file only until it is delivered or the user decides what to do.
+- Once Steward has received the scan, its own copy is stored in the user's private archive under the normal filing and backup rules; only the temporary local scan is deleted.
+- The cloud-synced `00 Inbox` option follows the same spirit: after Steward has downloaded and verified the scan, the intake copy is removed from `00 Inbox` (moved to the cloud trash, recoverable) so the inbox stays empty for the next user.
 
 #### Setup rules
 - Installing a local watcher, creating a routine, or connecting a computer requires the user's go-ahead; explain what will be installed and how to remove it.
@@ -499,6 +515,6 @@ For every document:
 - [ ] Memory one-liner and knowledge-graph facts contributed; deadline watch added
 - [ ] Last-4 only; sensitive documents encrypted
 - [ ] Opportunity? Marked as one, expiration noted in the précis, interest asked once; if interested, assessment done (best alternatives, competitor features, time limits, trends, accountant feasibility)
-- [ ] Desktop scanner available? "Scan to Grok Bot" preset offered and set up, with a folder trigger (cloud inbox event, email listener, or webhook) tested end to end
+- [ ] Desktop scanner available? "Scan to Grok Bot" preset offered and set up, with a folder trigger (cloud inbox event, email listener, or webhook) tested end to end, including confirmed upload and immediate local deletion (Shared-PC Ephemeral Folder Rule)
 - [ ] Junk mail? Discard option offered; if discarded, removed from the archive and active index cleanly
 - [ ] User told in one plain sentence what it is and what was done

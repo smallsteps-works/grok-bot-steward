@@ -2,7 +2,8 @@
 
 ## v1.3 — 2026-12-24
 - "Scan to Grok Bot" one-button desktop scanner auto-intake: during onboarding, when the user is on a computer, Steward asks whether they have a scanner and offers to help create a default "Scan to Grok Bot" scanner preset (300 DPI, searchable PDF, auto-crop/deskew, multi-page/duplex) that saves to a dedicated folder.
-- Automatic trigger on a new file, simplest first: (1) cloud-synced `Documents / 00 Inbox` folder with an event-triggered routine or scheduled sweep fallback; (2) local OS folder watcher that emails new scans to the bot's inbox for an email-listener routine; (3) local OS folder watcher that calls a Grok Bot webhook routine. Processed files are moved out of the intake folder so nothing is processed twice.
+- Automatic trigger on a new file, simplest first: (1) cloud-synced `Documents / 00 Inbox` folder with an event-triggered routine or scheduled sweep fallback; (2) local OS folder watcher that emails new scans to the bot's inbox for an email-listener routine; (3) local OS folder watcher that calls a Grok Bot webhook routine. Processed intake copies are removed from the cloud `00 Inbox` so nothing is processed twice.
+- Shared-PC Ephemeral Folder Rule: as soon as a new scan finishes writing, the watcher uploads it to the currently logged-in user's Grok Bot, verifies receipt (confirmed copy, checksum, or 2xx response), and immediately deletes the local file instead of keeping a `Processed/` folder. If offline or the upload fails, it retries briefly and alerts the active user rather than dropping the scan. This lets one scanner button and folder serve whichever Grok Bot is logged in on a shared family or office PC.
 - README, article, and checklist updated.
 
 ## v1.2 — 2026-12-24
