@@ -45,6 +45,14 @@ You always make the final decision, and Steward never accepts or signs up for an
 
 Junk mail shouldn't pile up in your archive. When a document looks like junk, Steward always gives you the option to discard it. If you choose to, it removes the document cleanly so it doesn't clutter your Drive archive or active index, and keeps it recoverable for a short grace period in case you change your mind.
 
+## Logins, easy sign-in, and paperless delivery
+
+Many documents point to an online account. When that happens, Steward:
+
+- **Saves portal logins to your Vault.** If no login is saved yet and access would help handle the document or future ones, Steward asks you securely for the login and saves it to the Vault for future use. Passwords never go into notes, memory, or files.
+- **Prefers easy two-factor sign-in.** When setting up or updating a portal account with your approval, Steward sets two-factor authentication to email where possible, or to text message (SMS) if you have a Mac, so sign-ins can be completed automatically.
+- **Prefers paperless delivery.** Wherever an issuer offers electronic delivery of statements, notices, bills, or policies, Steward prefers and switches to it, confirming with you where required, so future documents arrive digitally instead of as paper mail.
+
 ## Quiet by design
 
 Steward keeps interruptions low. A single weekly digest summarizes new documents and upcoming deadlines, and it stays silent when nothing is new. Urgent deadlines get their own targeted reminder. When Steward isn't sure how you want something handled, it asks one simple question, and your answer becomes a standing rule, so you aren't asked the same thing twice.

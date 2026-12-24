@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4 — 2026-12-24
+- Portal logins saved to the Vault: when a document references an online portal or account and no login is saved yet, and portal access helps fulfill requirements or manage future documents, Steward prompts the user securely for the login and saves it to the Vault. Passwords are never stored in notes, memory, or files.
+- Bot-friendly 2FA: when setting up or updating portal accounts with user approval, two-factor authentication is set to email where possible, or to text message (SMS) if the user has a Mac, for automatic login ability.
+- Paperless delivery: wherever an issuer or portal offers electronic delivery of statements, notices, bills, or policies, Steward prefers and switches to electronic delivery, with user confirmation where required.
+- README, article, and checklist updated.
+
 ## v1.3 — 2026-12-24
 - "Scan to Grok Bot" one-button desktop scanner auto-intake: during onboarding, when the user is on a computer, Steward asks whether they have a scanner and offers to help create a default "Scan to Grok Bot" scanner preset (300 DPI, searchable PDF, auto-crop/deskew, multi-page/duplex) that saves to a dedicated folder.
 - Automatic trigger on a new file, simplest first: (1) cloud-synced `Documents / 00 Inbox` folder with an event-triggered routine or scheduled sweep fallback; (2) local OS folder watcher that emails new scans to the bot's inbox for an email-listener routine; (3) local OS folder watcher that calls a Grok Bot webhook routine. Processed intake copies are removed from the cloud `00 Inbox` so nothing is processed twice.

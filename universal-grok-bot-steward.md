@@ -26,7 +26,8 @@
 13. [Adaptive Self-Improvement: The Innovation Scout](#13-adaptive-self-improvement-the-innovation-scout)
 14. [Opportunity Documents](#14-opportunity-documents)
 15. [Junk Mail: The Discard Option](#15-junk-mail-the-discard-option)
-16. [Quick-Reference Checklist](#16-quick-reference-checklist)
+16. [Portal Logins, Bot-Friendly 2FA & Paperless Delivery](#16-portal-logins-bot-friendly-2fa--paperless-delivery)
+17. [Quick-Reference Checklist](#17-quick-reference-checklist)
 
 ---
 
@@ -501,7 +502,31 @@ The user always has the option to **discard junk mail documents** cleanly, so ju
 
 ---
 
-## 16. Quick-Reference Checklist
+## 16. Portal Logins, Bot-Friendly 2FA & Paperless Delivery
+
+Many documents point to an online portal or account: a bill that says "view your statement online," an insurance notice, a benefits letter, a government or school portal. Whenever Steward analyzes such a document, it applies these three rules.
+
+### 16.1 Save portal logins to the Vault
+- **Check the Vault first** for an existing login for that portal or issuer.
+- If **no login is saved yet**, and portal access would help fulfill the document's requirements or manage future documents (downloading statements, checking a balance or status, handling renewals), **prompt the user securely for the login** using the secure login form, and **save it to the Vault** for future use.
+- **Never** ask the user to type a password in chat, and never store passwords, PINs, security answers, or recovery codes in notes, memory, the index, or files. Records and memory may reference a login only by its Vault entry name (for example, `Vault: Example Insurer Login`).
+- Ask only when access is actually useful; don't collect logins for portals the user doesn't need.
+
+### 16.2 Bot-friendly two-factor authentication (2FA)
+- When setting up or updating a portal account, **with the user's approval**, set two-factor authentication where possible to **email**, so verification codes can be received automatically.
+- If the user has a **Mac**, **text message (SMS)** 2FA is another good option for automatic login ability.
+- Don't weaken security the user has deliberately chosen (for example, a hardware key or authenticator app they prefer); mention the option and let them decide.
+- Record only the 2FA method (email or SMS), never codes.
+
+### 16.3 Prefer electronic / paperless delivery
+- Wherever an issuer or portal offers electronic or paperless delivery of statements, notices, bills, or policies, **prefer electronic delivery** so future documents arrive digitally rather than as paper mail.
+- Switching a delivery preference is an account change: **confirm with the user** before changing it (a standing rule from the user can cover routine switches).
+- After switching, check that the next statement or notice actually arrives electronically, and keep the email or portal as the source in `source-map.json`.
+- Some documents must stay on paper for legal reasons or the user's preference; respect that and note it as a standing rule.
+
+---
+
+## 17. Quick-Reference Checklist
 
 For every document:
 - [ ] Original preserved; any source/platform (iOS, Android, desktop scanner, email, portal) normalized to a searchable PDF (OCR if needed)
@@ -517,4 +542,7 @@ For every document:
 - [ ] Opportunity? Marked as one, expiration noted in the précis, interest asked once; if interested, assessment done (best alternatives, competitor features, time limits, trends, accountant feasibility)
 - [ ] Desktop scanner available? "Scan to Grok Bot" preset offered and set up, with a folder trigger (cloud inbox event, email listener, or webhook) tested end to end, including confirmed upload and immediate local deletion (Shared-PC Ephemeral Folder Rule)
 - [ ] Junk mail? Discard option offered; if discarded, removed from the archive and active index cleanly
+- [ ] Portal or online account referenced? Vault checked; if no login saved and access helps, login requested through the secure form and saved to the Vault (never in notes, memory, or files)
+- [ ] Portal account set up or updated (with approval)? 2FA set to email, or SMS if the user has a Mac, where possible
+- [ ] Paperless option available? Electronic delivery preferred and switched on with user confirmation where required
 - [ ] User told in one plain sentence what it is and what was done
