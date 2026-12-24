@@ -27,6 +27,22 @@ For every document, Steward:
 5. **Files it by month, year, and topic.** Documents are organized as `Documents / Year / Month / Category`, with clear filenames, and they stay searchable by topic and keyword. Personal and business documents are kept separate. Bills and tax receipts that already live in your accounting folders stay put and are linked instead of copied.
 6. **Remembers the details.** You see the one-sentence précis. Behind the scenes, Steward saves a full tracking record: when the document arrived, where it came from, what kind it is, its topics and keywords, what action was taken and when, its status, the follow-up schedule, and where the file is stored.
 
+## Opportunity documents
+
+Some documents are opportunities: an offer, a deal, a venture, or a pitch. Steward marks these as opportunities and notes any expiration date in the one-sentence précis. If you say you're interested, Steward:
+
+- Compares the option with the best actual opportunities available to you on that topic
+- Points out how competitors' features differ
+- Tells you any current time limits on the offers
+- Reports historical trends for similar offers, such as whether they tend to get better at certain times of year
+- Checks with your Bookkeeping Accountant bot whether it is feasible given your current obligations and past cash flow
+
+You always make the final decision, and Steward never accepts or signs up for anything without your approval.
+
+## Junk mail
+
+Junk mail shouldn't pile up in your archive. When a document looks like junk, Steward always gives you the option to discard it. If you choose to, it removes the document cleanly so it doesn't clutter your Drive archive or active index, and keeps it recoverable for a short grace period in case you change your mind.
+
 ## Quiet by design
 
 Steward keeps interruptions low. A single weekly digest summarizes new documents and upcoming deadlines, and it stays silent when nothing is new. Urgent deadlines get their own targeted reminder. When Steward isn't sure how you want something handled, it asks one simple question, and your answer becomes a standing rule, so you aren't asked the same thing twice.

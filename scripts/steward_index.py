@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Steward document index: SQLite + full-text search, duplicate detection,
-keyword search, upcoming follow-ups, and monthly precis logs.
+keyword search, upcoming follow-ups, monthly precis logs, opportunity lists,
+and clean junk-mail discard/restore (discarded documents leave the active index).
 
 Standard library only (Python 3.9+ with SQLite FTS5).
 
@@ -13,15 +14,19 @@ Usage:
   steward_index.py [--root DIR] due [--days 30]
   steward_index.py [--root DIR] monthly YYYY-MM
   steward_index.py [--root DIR] master
+  steward_index.py [--root DIR] opportunities [--days N]   # open opportunities, soonest expiry first
+  steward_index.py [--root DIR] discard DOC_ID [--reason TEXT] [--grace-days 30]
+  steward_index.py [--root DIR] restore DOC_ID
+  steward_index.py [--root DIR] discarded
 """
 import argparse, datetime as dt, hashlib, json, os, sqlite3, sys
 
 STATUSES = {"received", "filed", "action_prepared", "awaiting_approval",
-            "waiting_on_other_party", "done", "no_action_needed", "suspense"}
+            "waiting_on_other_party", "done", "no_action_needed", "suspense", "discarded"}
 REQUIRED = ["doc_id", "sha256_original", "received_at", "processed_at", "channel",
             "entity", "issuer", "doc_type", "category", "required_action",
             "status", "precis", "encrypted"]
-CLOSED = {"done", "no_action_needed"}
+CLOSED = {"done", "no_action_needed", "discarded"}
 
 
 def paths(root):
@@ -34,7 +39,22 @@ def connect(root):
     os.makedirs(idx, exist_ok=True)
     con = sqlite3.connect(db)
     con.row_factory = sqlite3.Row
+    migrate(con)
     return con
+
+
+def migrate(con):
+    """Add v1.2 columns to an index created by an earlier version."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='documents'").fetchone():
+        return
+    cols = {r["name"] for r in con.execute("PRAGMA table_info(documents)")}
+    for col, decl in (("is_opportunity", "INTEGER DEFAULT 0"), ("offer_expires", "TEXT"),
+                      ("interest", "TEXT"), ("is_junk", "INTEGER DEFAULT 0"),
+                      ("discarded_at", "TEXT"), ("status_before_discard", "TEXT"),
+                      ("ocr_before_discard", "TEXT")):
+        if col not in cols:
+            con.execute(f"ALTER TABLE documents ADD COLUMN {col} {decl}")
+    con.commit()
 
 
 def init(root):
@@ -80,7 +100,7 @@ def init(root):
         doc_id UNINDEXED, precis, issuer, category, topics, keywords, ocr_text, entity
     );
     """)
-    con.commit()
+    migrate(con)
     print("initialized", root)
 
 
@@ -144,7 +164,17 @@ def write_row(con, rec, ocr_text, replace=False):
         rec["precis"], rec.get("owner_bot", "Steward"), json.dumps(rec, ensure_ascii=False),
     )
     verb = "INSERT OR REPLACE" if replace else "INSERT"
-    con.execute(verb + " INTO documents VALUES (" + ",".join("?" * len(vals)) + ")", vals)
+    con.execute(verb + " INTO documents (doc_id, sha256_original, sha256_text, received_at, document_date, "
+                "processed_at, channel, source_ref, entity, issuer, addressee, doc_type, category, topics, "
+                "keywords, amount, due_date, expiry_date, response_deadline, required_action, action_taken, "
+                "action_taken_at, status, next_check, follow_owner, filed_path, encrypted, precis, owner_bot, "
+                "record_json) VALUES (" + ",".join("?" * len(vals)) + ")", vals)
+    opp = rec.get("opportunity") or {}
+    con.execute("UPDATE documents SET is_opportunity = ?, offer_expires = ?, interest = ?, is_junk = ? WHERE doc_id = ?",
+                (int(bool(rec.get("is_opportunity"))), opp.get("offer_expires"), opp.get("interest"),
+                 int(bool(rec.get("is_junk"))), rec["doc_id"]))
+    if rec["status"] == "discarded":
+        con.execute("DELETE FROM documents_fts WHERE doc_id = ?", (rec["doc_id"],))
     con.execute("DELETE FROM documents_fts WHERE doc_id = ?", (rec["doc_id"],))
     con.execute("INSERT INTO documents_fts VALUES (?,?,?,?,?,?,?,?)", (
         rec["doc_id"], rec["precis"], rec["issuer"], rec["category"], joinlist(rec.get("topics")),
@@ -211,6 +241,93 @@ def search(root, query):
     print(f"{len(rows)} result(s)")
 
 
+def opportunities(root, days=None):
+    con = connect(root)
+    rows = con.execute("SELECT doc_id, issuer, offer_expires, interest, status, precis FROM documents "
+                       "WHERE is_opportunity = 1 AND status != 'discarded' ORDER BY offer_expires IS NULL, offer_expires, received_at").fetchall()
+    today = dt.date.today()
+    n = 0
+    for r in rows:
+        if r["status"] in ("done", "no_action_needed") or r["interest"] == "not_interested":
+            continue
+        exp = r["offer_expires"]
+        if days is not None and exp:
+            try:
+                if dt.date.fromisoformat(exp[:10]) > today + dt.timedelta(days=days):
+                    continue
+            except ValueError:
+                pass
+        n += 1
+        flag = ""
+        if exp:
+            try:
+                flag = "EXPIRED " if dt.date.fromisoformat(exp[:10]) < today else ""
+            except ValueError:
+                pass
+        print(f"{flag}expires {exp or '-'} | {r['doc_id']} | {r['issuer']} | interest: {r['interest'] or 'unknown'} | {r['status']} | {r['precis']}")
+    print(f"{n} open opportunit{'y' if n == 1 else 'ies'}")
+
+
+def discard(root, doc_id, reason, grace_days):
+    con = connect(root)
+    row = con.execute("SELECT record_json, status FROM documents WHERE doc_id = ?", (doc_id,)).fetchone()
+    if not row:
+        sys.exit("unknown doc_id: " + doc_id)
+    if row["status"] == "discarded":
+        sys.exit(doc_id + " is already discarded")
+    rec = json.loads(row["record_json"])
+    now = dt.datetime.now().astimezone()
+    d = rec.get("discard") or {}
+    d.update({"decision": "discard", "discarded_at": now.isoformat(timespec="seconds"), "reason": reason,
+              "purge_after": (now.date() + dt.timedelta(days=grace_days)).isoformat(), "restored_at": None})
+    rec["discard"] = d
+    rec["status"] = "discarded"
+    fts = con.execute("SELECT ocr_text FROM documents_fts WHERE doc_id = ?", (doc_id,)).fetchone()
+    con.execute("UPDATE documents SET status = 'discarded', discarded_at = ?, status_before_discard = ?, "
+                "ocr_before_discard = ?, next_check = NULL, record_json = ? WHERE doc_id = ?",
+                (d["discarded_at"], row["status"], fts["ocr_text"] if fts else "", json.dumps(rec, ensure_ascii=False), doc_id))
+    con.execute("DELETE FROM documents_fts WHERE doc_id = ?", (doc_id,))
+    con.commit()
+    append_log(root, "discard", rec)
+    os.makedirs(os.path.join(root, "discarded"), exist_ok=True)
+    print(f"discarded {doc_id}; removed from active search index. Move its files out of the archive "
+          f"(local copy to discarded/, cloud copy to cloud trash). Recoverable until {d['purge_after']}.")
+
+
+def restore(root, doc_id):
+    con = connect(root)
+    row = con.execute("SELECT * FROM documents WHERE doc_id = ?", (doc_id,)).fetchone()
+    if not row:
+        sys.exit("unknown doc_id: " + doc_id)
+    if row["status"] != "discarded":
+        sys.exit(doc_id + " is not discarded")
+    rec = json.loads(row["record_json"])
+    rec["status"] = row["status_before_discard"] or "filed"
+    d = rec.get("discard") or {}
+    d.update({"decision": "keep", "restored_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")})
+    rec["discard"] = d
+    con.execute("UPDATE documents SET status = ?, discarded_at = NULL, next_check = ?, record_json = ? WHERE doc_id = ?",
+                (rec["status"], next_check_of(rec), json.dumps(rec, ensure_ascii=False), doc_id))
+    con.execute("DELETE FROM documents_fts WHERE doc_id = ?", (doc_id,))
+    con.execute("INSERT INTO documents_fts VALUES (?,?,?,?,?,?,?,?)", (
+        doc_id, rec["precis"], rec["issuer"], rec["category"], joinlist(rec.get("topics")),
+        joinlist(rec.get("keywords")), row["ocr_before_discard"] or "", rec["entity"]))
+    con.commit()
+    append_log(root, "restore", rec)
+    print(f"restored {doc_id} (status {rec['status']}). Move its files back into the archive.")
+
+
+def discarded(root):
+    con = connect(root)
+    rows = con.execute("SELECT doc_id, received_at, issuer, discarded_at, record_json FROM documents "
+                       "WHERE status = 'discarded' ORDER BY discarded_at").fetchall()
+    for r in rows:
+        d = (json.loads(r["record_json"]).get("discard") or {})
+        print(f"{r['doc_id']} | received {(r['received_at'] or '')[:10]} | {r['issuer']} | discarded {(r['discarded_at'] or '')[:10]} | "
+              f"purge after {d.get('purge_after') or '-'} | {d.get('reason') or ''}")
+    print(f"{len(rows)} discarded document(s)")
+
+
 def due(root, days):
     con = connect(root)
     today = dt.date.today()
@@ -234,7 +351,7 @@ def due(root, days):
 
 def monthly(root, ym):
     con = connect(root)
-    rows = con.execute("SELECT * FROM documents WHERE substr(received_at, 1, 7) = ? ORDER BY received_at, doc_id",
+    rows = con.execute("SELECT * FROM documents WHERE substr(received_at, 1, 7) = ? AND status != 'discarded' ORDER BY received_at, doc_id",
                        (ym,)).fetchall()
     month_name = dt.date.fromisoformat(ym + "-01").strftime("%B %Y")
     closed = sum(1 for r in rows if r["status"] in CLOSED)
@@ -264,7 +381,7 @@ def monthly(root, ym):
 
 def master(root):
     con = connect(root)
-    rows = con.execute("SELECT * FROM documents ORDER BY received_at, doc_id").fetchall()
+    rows = con.execute("SELECT * FROM documents WHERE status != 'discarded' ORDER BY received_at, doc_id").fetchall()
     out = ["# Steward Master Index", "", f"Documents: {len(rows)}", "",
            "| Received | Doc ID | Entity | Category | Issuer | Status | Precis | File |",
            "|---|---|---|---|---|---|---|---|"]
@@ -290,6 +407,10 @@ def main():
     d = sp.add_parser("due"); d.add_argument("--days", type=int, default=30)
     m = sp.add_parser("monthly"); m.add_argument("month")
     sp.add_parser("master")
+    o = sp.add_parser("opportunities"); o.add_argument("--days", type=int, default=None)
+    x = sp.add_parser("discard"); x.add_argument("doc_id"); x.add_argument("--reason", default="junk mail"); x.add_argument("--grace-days", type=int, default=30)
+    y = sp.add_parser("restore"); y.add_argument("doc_id")
+    sp.add_parser("discarded")
     args = ap.parse_args()
     if args.cmd == "init": init(args.root)
     elif args.cmd == "hash": print(sha256_file(args.file))
@@ -299,6 +420,10 @@ def main():
     elif args.cmd == "due": due(args.root, args.days)
     elif args.cmd == "monthly": monthly(args.root, args.month)
     elif args.cmd == "master": master(args.root)
+    elif args.cmd == "opportunities": opportunities(args.root, args.days)
+    elif args.cmd == "discard": discard(args.root, args.doc_id, args.reason, args.grace_days)
+    elif args.cmd == "restore": restore(args.root, args.doc_id)
+    elif args.cmd == "discarded": discarded(args.root)
 
 
 if __name__ == "__main__":

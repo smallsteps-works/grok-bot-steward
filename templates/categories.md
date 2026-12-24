@@ -19,6 +19,7 @@ Numbered categories keep folders sorted in a stable order. Add, rename, or merge
 | 11 | Employment_and_Benefits | Employment letters, benefits notices |
 | 12 | Warranties_Manuals_and_Purchases | Warranties, manuals, order confirmations |
 | 13 | Correspondence | Letters, invitations, thank-you notes |
+| 14 | Opportunities | Offers, deals, ventures, pitches |
 | 99 | Other | Anything that fits nowhere else |
 
 ## Business
@@ -35,4 +36,5 @@ Numbered categories keep folders sorted in a stable order. Add, rename, or merge
 | 08 | Payroll_and_HR | Payroll notices, HR documents (no unnecessary personal details in summaries) |
 | 09 | Equipment_and_Warranties | Equipment purchases, warranties, service contracts |
 | 10 | Correspondence | General business letters |
+| 11 | Opportunities | Vendor offers, partnership or investment pitches, business deals |
 | 99 | Other | Anything else |

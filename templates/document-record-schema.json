@@ -163,6 +163,7 @@
         "schedule",
         "review",
         "keep_for_records",
+        "decide_interest",
         "other"
       ]
     },
@@ -187,7 +188,8 @@
         "waiting_on_other_party",
         "done",
         "no_action_needed",
-        "suspense"
+        "suspense",
+        "discarded"
       ]
     },
     "follow_up": {
@@ -265,6 +267,191 @@
         "string",
         "null"
       ]
+    },
+    "is_opportunity": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for offers, deals, ventures, and pitches"
+    },
+    "opportunity": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "Subject of the opportunity, e.g. 'auto loan refinance'"
+        },
+        "offer_type": {
+          "enum": [
+            "offer",
+            "deal",
+            "venture",
+            "pitch",
+            "other"
+          ]
+        },
+        "offer_expires": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Offer expiration; also stated in the precis"
+        },
+        "interest": {
+          "enum": [
+            "unknown",
+            "interested",
+            "not_interested",
+            "remind_later"
+          ]
+        },
+        "assessment": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Filled only when the user says they are interested",
+          "properties": {
+            "assessed_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "best_alternatives": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "expires": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "competitor_differences": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "time_limits": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "historical_trends": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "feasibility": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "source_bot": {
+                  "type": "string"
+                },
+                "current_obligations": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "historical_cash_flow": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "verdict": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "recommendation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "is_junk": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the document looks like junk mail; the user is always offered the discard option"
+    },
+    "discard": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "pending",
+            "keep",
+            "discard"
+          ]
+        },
+        "discarded_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "purge_after": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "End of the recoverable grace period"
+        },
+        "restored_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
     }
   },
   "additionalProperties": false

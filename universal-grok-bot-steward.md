@@ -23,7 +23,9 @@
 11. [Low-Usage Routines & Digests](#11-low-usage-routines--digests)
 12. [Backups](#12-backups)
 13. [Adaptive Self-Improvement: The Innovation Scout](#13-adaptive-self-improvement-the-innovation-scout)
-14. [Quick-Reference Checklist](#14-quick-reference-checklist)
+14. [Opportunity Documents](#14-opportunity-documents)
+15. [Junk Mail: The Discard Option](#15-junk-mail-the-discard-option)
+16. [Quick-Reference Checklist](#16-quick-reference-checklist)
 
 ---
 
@@ -118,7 +120,7 @@ Detect page edges, crop, deskew, fix rotation and perspective, improve contrast 
 Classify each document along these axes:
 
 - **Entity:** Personal, a named business/practice, or another household member's records (kept in that entity's own root).
-- **Document type:** bill/invoice, payment confirmation, statement, notice, renewal, registration, insurance, contract/agreement, legal/court, government/tax, medical/health, education, employment, warranty/manual, identification, correspondence, receipt, and so on.
+- **Document type:** bill/invoice, payment confirmation, statement, notice, renewal, registration, insurance, contract/agreement, legal/court, government/tax, medical/health, education, employment, warranty/manual, identification, correspondence, receipt, **opportunity** (offer, deal, venture, pitch — Section 14), **junk mail** (Section 15), and so on.
 - **Category:** the numbered filing category (Section 4).
 - **Topics & keywords:** 3–10 plain keywords a person would search for (issuer, subject, people or items involved by role, year).
 - **Required action:** none (information only), pay, respond, sign, renew, submit, schedule, review, keep for records.
@@ -152,6 +154,7 @@ Use the same pattern as the accountant bot's archive, one root per entity:
             ├── 11 - Employment_and_Benefits/
             ├── 12 - Warranties_Manuals_and_Purchases/
             ├── 13 - Correspondence/
+            ├── 14 - Opportunities/
             └── 99 - Other/
 ```
 
@@ -185,6 +188,8 @@ One plain sentence that says **what the document is** and **what was done or nee
 > - "Homeowner's insurance renewal from your insurer for next year; filed under Insurance, premium compared with last year, and payment prepared for your approval before the due date."
 > - "Jury duty summons with a reporting date next month; filed under Legal & Court, calendar hold drafted, and response deadline added to your reminders."
 > - "Thank-you letter from a charity for your donation; filed under Correspondence, no action needed."
+> - "Balance-transfer offer from a card issuer at 0% for 15 months, offer expires January 31; filed under Opportunities, tell me if you're interested and I'll compare it with the best current offers."
+> - "Unaddressed furniture-store flyer; looks like junk mail — keep it, or discard it?"
 
 ### 5.2 Structured memory record (full tracking parameters)
 For every document, save a full structured record. The schema is in [templates/document-record-schema.json](templates/document-record-schema.json).
@@ -214,8 +219,10 @@ For every document, save a full structured record. The schema is in [templates/d
 | `precis` | The one-sentence user-facing précis |
 | `related_docs` | Linked document IDs (duplicates, prior notices, replies) |
 | `owner_bot` | Bot responsible for the document or its action |
+| `is_opportunity`, `opportunity` | Whether the document is an opportunity, plus topic, offer type, offer expiration, interest, and assessment summary (Section 14) |
+| `is_junk`, `discard` | Whether it looks like junk mail, and the discard decision, time, and reason (Section 15) |
 
-Statuses: `received`, `filed`, `action_prepared`, `awaiting_approval`, `waiting_on_other_party`, `done`, `no_action_needed`, `suspense`.
+Statuses: `received`, `filed`, `action_prepared`, `awaiting_approval`, `waiting_on_other_party`, `done`, `no_action_needed`, `suspense`, `discarded`.
 
 ---
 
@@ -378,7 +385,53 @@ Keep `CHANGELOG.md` in the Steward workspace:
 
 ---
 
-## 14. Quick-Reference Checklist
+## 14. Opportunity Documents
+
+Some documents are **opportunities**: offers (credit cards, loans, refinancing, insurance quotes, promotions, rebates), deals (purchases, sales, property, vehicles), ventures (business ideas, partnerships, investments), and pitches (proposals asking the user to join, buy, invest, or switch).
+
+### 14.1 Classify and summarize
+- Mark the record `is_opportunity: true` and fill `opportunity.topic` (for example, "auto loan refinance" or "home insurance") and `opportunity.offer_type`.
+- File it under the opportunities category (`14 - Opportunities` personal, `11 - Opportunities` business) unless the user prefers otherwise.
+- **Always note any offer expiration in the one-sentence précis** (for example, "...offer expires January 31"), and store it in `opportunity.offer_expires`. If the offer has no stated expiration, say so only if asked; never invent one.
+- Set `opportunity.interest` to `unknown` and ask once, simply: *"Are you interested in this opportunity?"* (Interested / Not interested / Remind me before it expires). Do not research or compare unless the user says they are interested.
+- If not interested: record it, keep or discard per the user's choice (Section 15 for junk-like solicitations), and close follow-ups.
+
+### 14.2 If the user says they are interested
+Prepare a short, plain-English opportunity assessment that:
+1. **Assesses the option against the best actual opportunities available to the user on that topic.** Research current, real alternatives from reliable public sources (official provider pages, regulators, reputable comparison sources), using generic queries that never include the user's personal details. Only include offers the user could actually qualify for or access where that can be determined; state assumptions.
+2. **Distinguishes features of competitors:** a simple comparison of price or rate, fees, terms, eligibility, limits, perks, lock-in or cancellation terms, and notable drawbacks.
+3. **Reports current time limits:** the expiration of this offer and of each compared offer, and any deadline to act.
+4. **Reports historical trends for similar offers:** for example, whether this kind of offer usually improves or worsens seasonally, around holidays, at quarter or year end, or after rate changes, and whether a better version appeared before. Cite sources and dates; label uncertain patterns as such and never invent history. Past opportunity records in the index can add the user's own history.
+5. **Cross-references the Bookkeeping Accountant bot** ([smallsteps-works/grok-bot-accountant](https://github.com/smallsteps-works/grok-bot-accountant)) to evaluate **feasibility based on current obligations and historical cash flow**: upcoming bills and commitments, typical monthly surplus or shortfall, reserves, and existing debts. If no accountant bot exists, use the financial records the user makes available, or offer once to set up the accountant bot. Never guess financial figures; if data is missing, say what is missing.
+6. **Gives a clear recommendation** with the trade-offs, and leaves the decision to the user.
+
+Save the assessment in `opportunity.assessment` (date, best alternatives found, competitor differences, time limits, trends, feasibility summary, recommendation, sources) and tell the user the result in a few plain sentences, with the comparison table if helpful.
+
+### 14.3 Safety and follow-up
+- Never accept, apply for, sign up for, invest, switch, or commit to an opportunity without the user's explicit approval.
+- If the offer has an expiration and the user is interested or undecided, set a follow-up before it expires (for example, 3–7 days before) and include it in the digest.
+- Watch for scams: unsolicited pitches that pressure quick payment, request gift cards, crypto, or credentials, or promise guaranteed returns are flagged to the user as possible scams rather than assessed as genuine opportunities.
+
+---
+
+## 15. Junk Mail: The Discard Option
+
+The user always has the option to **discard junk mail documents** cleanly, so junk does not clutter the Drive archive or the active index.
+
+- **Identify likely junk:** unaddressed or generic advertising, flyers, catalogs, mass solicitations, expired coupons, and duplicate promotional mailers. Anything that could be a bill, statement, legal, tax, government, medical, insurance, or account notice is **never** treated as junk.
+- **Always offer the choice:** when a document looks like junk, say so in the précis and ask: *"This looks like junk mail — keep it, or discard it?"* Never discard without the user's choice, unless a standing rule the user confirmed says to discard that kind of junk automatically.
+- **Discard cleanly:**
+  1. Do not file it in the `Documents` archive. If it was already uploaded, move the cloud copy to the cloud trash (recoverable) rather than leaving it in the archive.
+  2. Move the local copy to `discarded/` for a short grace period (default 30 days), then delete it from `discarded/`.
+  3. Mark the record `status: discarded` with `discard.discarded_at` and `discard.reason`. The record keeps only minimal details (issuer, received date, SHA-256) so the same junk is recognized if it arrives again.
+  4. Remove it from the full-text search index, the active master index, monthly précis logs, memory one-liners, and follow-up watches, so it no longer appears in searches, digests, or reminders.
+- **Restore:** during the grace period the user can say "restore" to bring a discarded document back into the archive and index.
+- **Standing rules:** if the user says "always discard flyers like this," save it as a standing rule (Section 7). The digest can list automatically discarded items in one line.
+- Index commands: `steward_index.py discard DOC_ID --reason "junk mail"`, `steward_index.py restore DOC_ID`, `steward_index.py discarded`.
+
+---
+
+## 16. Quick-Reference Checklist
 
 For every document:
 - [ ] Original preserved; any source/platform (iOS, Android, desktop scanner, email, portal) normalized to a searchable PDF (OCR if needed)
@@ -391,4 +444,6 @@ For every document:
 - [ ] Full structured record saved to SQLite + JSONL; monthly précis and master index updated
 - [ ] Memory one-liner and knowledge-graph facts contributed; deadline watch added
 - [ ] Last-4 only; sensitive documents encrypted
+- [ ] Opportunity? Marked as one, expiration noted in the précis, interest asked once; if interested, assessment done (best alternatives, competitor features, time limits, trends, accountant feasibility)
+- [ ] Junk mail? Discard option offered; if discarded, removed from the archive and active index cleanly
 - [ ] User told in one plain sentence what it is and what was done

@@ -51,6 +51,8 @@ The bot takes a non-destructive backup first, keeps everything you already have,
 | **6. File** | Saves the file by **month and year** under numbered topic categories, with a standard filename, kept separate per entity. Existing bills and tax receipts stay where they are and are linked, not duplicated. |
 | **7. Remember** | Stores the full structured tracking record (date/time received and processed, source, category, topics and keywords, action taken, status, follow-up, file location, and more) in a searchable local index and system memory — not just the one-sentence précis. |
 | **8. Improve itself** | A monthly **Innovation Scout** looks for better document-workflow, OCR, memory, and automation ideas (including updates in `smallsteps-works` repositories and broader agent tooling), adopts safe internal improvements with a changelog, and proposes larger upgrades to you. |
+| **9. Opportunity documents** | Offers, deals, ventures, and pitches are classified as opportunities, and any offer expiration goes in the one-sentence précis. If you say you're interested, Steward compares the option with the best actual opportunities available to you on that topic, points out how competitors differ, reports current time limits and historical trends for similar offers, and checks with the Bookkeeping Accountant bot whether it is feasible given your current obligations and past cash flow. |
+| **10. Junk mail discard** | When a document looks like junk mail, Steward always offers to discard it, and if you choose to, removes it cleanly so it doesn't clutter your Drive archive or active index. |
 
 ---
 
