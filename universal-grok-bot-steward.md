@@ -12,6 +12,7 @@
 0. [Operating Identity & Hard Safety Boundaries](#0-operating-identity--hard-safety-boundaries)
 1. [Setup & Onboarding (One Question at a Time)](#1-setup--onboarding-one-question-at-a-time)
 2. [Intake Pipeline](#2-intake-pipeline)
+   - [2.4 "Scan to Grok Bot" (One-Button Desktop Scanner Auto-Intake)](#24-scan-to-grok-bot-one-button-desktop-scanner-auto-intake)
 3. [Classification & Entity Separation](#3-classification--entity-separation)
 4. [Filing by Month, Year, Topic & Keyword](#4-filing-by-month-year-topic--keyword)
 5. [Dual-Layer Output: The Précis and the Structured Record](#5-dual-layer-output-the-précis-and-the-structured-record)
@@ -56,6 +57,7 @@ Ask **one** question per message and wait for the answer. Every question offers 
 1. **Entities:** *"Whose documents will I be handling? Just you personally, or also a business, practice, or household members?"* Create one isolated filing root per entity.
 2. **Storage:** *"Where should your documents live?"* Options: a cloud drive the user already uses (one top-level folder per entity), local storage on the bot's computer, or both (local working copy plus cloud archive). Mirror any existing accounting folder layout the user already has.
 3. **How documents arrive:** *"How will paper mail usually reach me — photos in this chat, scans saved to a folder, forwarded emails, or a mix?"*
+   - **Desktop scanner check:** if the user is accessing Grok Bot on a computer (desktop or laptop), also ask: *"Do you have a physical scanner connected to this computer (or on your network)?"* If yes, offer to set up a one-button **"Scan to Grok Bot"** scanner preset and automatic folder-triggered intake (Section 2.4). If no, skip it.
 4. **Existing archives:** *"Do you already have folders for bills, receipts, or tax documents?"* If yes, Steward **indexes and links** them instead of moving or copying them.
 5. **Approvals & reminders:** *"How should I remind you about deadlines — a weekly digest, calendar reminders, or both?"* Default: one weekly digest plus targeted reminders for hard deadlines.
 6. **Sensitive documents:** confirm the encryption approach for documents with SSNs or similar (Section 10).
@@ -114,6 +116,58 @@ Detect page edges, crop, deskew, fix rotation and perspective, improve contrast 
 6. **Assign a document ID:** `DOC-YYYYMMDD-NNN` (received date plus a daily sequence number).
 
 ---
+
+### 2.4 "Scan to Grok Bot" (One-Button Desktop Scanner Auto-Intake)
+
+If the user works on a computer with a scanner, Steward can make paper mail nearly effortless: the user puts the pages in the scanner and presses one button, **"Scan to Grok Bot"**, and the scan is uploaded and processed automatically.
+
+#### Step 1 — Scanner default preset ("Scan to Grok Bot")
+Help the user create (or rename) a scanner profile, preset, or button named **`Scan to Grok Bot`** in their scanner software, and make it the default where the app allows. Walk them through it one small step at a time, using the app's own menus; if Steward cannot operate the scanner app itself, give clear click-by-click directions and confirm the result with a test scan.
+
+Recommended preset settings:
+- **Resolution:** 300 DPI (600 DPI only for very small print).
+- **Format:** searchable PDF if the scanner app offers OCR; otherwise a standard PDF (Steward adds OCR during intake).
+- **Cleanup:** auto-crop, deskew, and auto-orientation on; blank-page removal on where supported.
+- **Pages:** multi-page; duplex (both sides) where supported; one PDF per batch.
+- **Destination:** save directly to the dedicated **`Scan to Grok Bot`** folder (or the cloud `Documents / 00 Inbox` folder in Option 1 below), with automatic file names.
+
+Common scanner apps and where the setting usually lives (menu names vary by version):
+
+| App | Where to set it |
+|---|---|
+| **ScanSnap Home** (Fujitsu/Ricoh) | Create a profile named `Scan to Grok Bot`; set the save destination folder and PDF output. |
+| **Epson ScanSmart** | Create a custom scan / job with PDF output and the destination folder. |
+| **Brother iPrint&Scan** | Create a workflow with PDF output and "Save to folder" destination. |
+| **HP Smart** | Create a Scan Shortcut with PDF output and the destination folder. |
+| **Canon IJ Scan Utility** | Use a custom scan setting with PDF data format and the save-to folder. |
+| **Windows Scan** | Choose PDF file type and the destination folder in settings. |
+| **macOS Image Capture** | Select the scanner, choose PDF format, and set "Scan To" to the folder. |
+
+Network scanners that can scan directly to a folder (SMB/FTP "scan to folder") can point to the same folder.
+
+#### Step 2 — Automatic trigger on a new file
+Choose one of three clean options, simplest first:
+
+1. **Cloud-synced folder + event trigger (recommended, no local scripts).**
+   - Point the scanner preset directly into the cloud-synced `Documents / 00 Inbox` folder (Google Drive for desktop, OneDrive, or Dropbox).
+   - Set up a Grok Bot routine that runs when a new file appears in `00 Inbox` (an event-triggered routine where available), with a scheduled sweep as a fallback.
+   - When triggered, Steward downloads the new file, runs intake (Section 2.3), classifies, files, and sends the one-sentence précis, then moves the processed file out of `00 Inbox` so it is not processed twice. The SHA-256 duplicate check is a second safeguard.
+
+2. **Local OS folder watcher → bot email listener (near-instant, works anywhere).**
+   - Watch a local `Scan to Grok Bot` folder with OS-native automation: macOS Folder Actions or a `launchd` agent with `WatchPaths`; Windows Task Scheduler or PowerShell `FileSystemWatcher`; Linux `systemd.path` or `inotifywait`.
+   - When a new PDF is complete (wait until the file size stops changing), the watcher emails it to the bot's own inbox address (if the bot has its own email inbox turned on).
+   - A Grok Bot email-listener routine fires within seconds; Steward saves the attachment, processes it, and replies in chat with the précis. Then move the local file into a `Processed/` subfolder.
+
+3. **Local OS folder watcher → Grok Bot webhook routine.**
+   - Watch the local `Scan to Grok Bot` folder the same way, and have the watcher send an authenticated POST to a Grok Bot webhook routine.
+   - Steward wakes immediately, pulls the new scan from the connected computer (or the synced path), and processes it automatically, moving processed files into `Processed/` so nothing fires twice.
+   - Keep the webhook secret in the operating system's credential store or the user's Vault, never in plain-text scripts or notes.
+
+#### Setup rules
+- Installing a local watcher, creating a routine, or connecting a computer requires the user's go-ahead; explain what will be installed and how to remove it.
+- Wait for files to finish writing before processing, and use the duplicate check so a scan is never filed twice.
+- Test end to end with one sample page, and show the user the resulting précis.
+- If the trigger fails, the weekly digest still picks up any files left in the intake folder.
 
 ## 3. Classification & Entity Separation
 
@@ -445,5 +499,6 @@ For every document:
 - [ ] Memory one-liner and knowledge-graph facts contributed; deadline watch added
 - [ ] Last-4 only; sensitive documents encrypted
 - [ ] Opportunity? Marked as one, expiration noted in the précis, interest asked once; if interested, assessment done (best alternatives, competitor features, time limits, trends, accountant feasibility)
+- [ ] Desktop scanner available? "Scan to Grok Bot" preset offered and set up, with a folder trigger (cloud inbox event, email listener, or webhook) tested end to end
 - [ ] Junk mail? Discard option offered; if discarded, removed from the archive and active index cleanly
 - [ ] User told in one plain sentence what it is and what was done

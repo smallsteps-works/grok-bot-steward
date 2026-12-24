@@ -20,6 +20,8 @@ The same thing happens digitally: PDFs attached to emails, photos of receipts, d
 For every document, Steward:
 
 1. **Reads and classifies it, from any device.** Steward is cross-platform: iPhone and iPad photos and scans (HEIC/HEIF, Files, Notes), Android photos and scans (JPG, PNG, WebP, Google Drive, Samsung, and Pixel scans), desktop scanner files (PDF, TIFF), computer files, email attachments, and web-portal downloads are all straightened, cleaned up, and turned into searchable PDFs with OCR. A digital fingerprint catches duplicates, so nothing gets filed twice.
+
+   **One-button scanning from your computer:** if you use Grok Bot on a computer and have a scanner, Steward helps you set up a default **"Scan to Grok Bot"** button in your scanner software. It saves each scan to a dedicated folder, and a new file in that folder automatically triggers Grok Bot to upload and process it. Put the mail in the scanner, press the button, and Steward files it and tells you in one sentence what it is and what it did.
 2. **Explains it in one plain sentence.** You get a short précis: what the document is and what was done, or what still needs doing.
    *Example: "Vehicle registration renewal notice from the state motor vehicle agency, due March 31; filed under Vehicles, reminder set for March 10, renewal prepared for your approval."*
 3. **Takes care of it.** Steward does the safe, reversible work right away: filing, indexing, drafting a reply, filling in a form, gathering what a renewal needs, and setting reminders. Anything that moves money, files something official, signs, or sends a message to someone else **always waits for your explicit approval**.

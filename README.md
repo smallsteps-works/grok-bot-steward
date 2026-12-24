@@ -21,7 +21,7 @@ Steward expands the structured organization and memory architecture of the [Book
 
 > **Apply the plan at https://github.com/smallsteps-works/grok-bot-steward to create my Steward Grok Bot.**
 
-3. Answer one friendly question at a time (where your documents should live, how paper mail usually reaches you, and which entities you keep separate, such as personal and business).
+3. Answer one friendly question at a time (where your documents should live, how paper mail usually reaches you, and which entities you keep separate, such as personal and business). If you're on a computer, Steward also asks whether you have a scanner and, if so, offers to set up one-button **"Scan to Grok Bot"** scanning.
 4. Send your first document — a photo, scan, PDF, or forwarded email.
 
 ### Option B: Add Steward to an Existing Grok Bot
@@ -53,6 +53,7 @@ The bot takes a non-destructive backup first, keeps everything you already have,
 | **8. Improve itself** | A monthly **Innovation Scout** looks for better document-workflow, OCR, memory, and automation ideas (including updates in `smallsteps-works` repositories and broader agent tooling), adopts safe internal improvements with a changelog, and proposes larger upgrades to you. |
 | **9. Opportunity documents** | Offers, deals, ventures, and pitches are classified as opportunities, and any offer expiration goes in the one-sentence précis. If you say you're interested, Steward compares the option with the best actual opportunities available to you on that topic, points out how competitors differ, reports current time limits and historical trends for similar offers, and checks with the Bookkeeping Accountant bot whether it is feasible given your current obligations and past cash flow. |
 | **10. Junk mail discard** | When a document looks like junk mail, Steward always offers to discard it, and if you choose to, removes it cleanly so it doesn't clutter your Drive archive or active index. |
+| **11. "Scan to Grok Bot" desktop scanner auto-intake** | If you have a desktop scanner, Steward helps you create a default **"Scan to Grok Bot"** scanner button that saves to a dedicated folder. A new file in that folder automatically triggers Grok Bot to upload and process the scan — through a cloud-synced `Documents / 00 Inbox` folder, a local folder watcher that emails the bot, or a folder watcher that calls a webhook — and you get the one-sentence précis. |
 
 ---
 

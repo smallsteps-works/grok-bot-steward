@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3 — 2026-12-24
+- "Scan to Grok Bot" one-button desktop scanner auto-intake: during onboarding, when the user is on a computer, Steward asks whether they have a scanner and offers to help create a default "Scan to Grok Bot" scanner preset (300 DPI, searchable PDF, auto-crop/deskew, multi-page/duplex) that saves to a dedicated folder.
+- Automatic trigger on a new file, simplest first: (1) cloud-synced `Documents / 00 Inbox` folder with an event-triggered routine or scheduled sweep fallback; (2) local OS folder watcher that emails new scans to the bot's inbox for an email-listener routine; (3) local OS folder watcher that calls a Grok Bot webhook routine. Processed files are moved out of the intake folder so nothing is processed twice.
+- README, article, and checklist updated.
+
 ## v1.2 — 2026-12-24
 - Opportunity documents: offers, deals, ventures, and pitches are classified as opportunities, with any offer expiration noted in the one-sentence précis. When the user is interested, Steward assesses the option against the best actual opportunities available on that topic, distinguishes competitor features, reports current time limits and historical trends for similar offers, and cross-references the Bookkeeping Accountant bot for feasibility based on current obligations and historical cash flow.
 - Junk mail discard option: likely junk is flagged and the user is always offered the choice to discard it; discarded items are removed cleanly from the Drive archive and active index, kept recoverable for a grace period, and can be restored.
