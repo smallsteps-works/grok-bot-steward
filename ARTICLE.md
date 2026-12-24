@@ -19,7 +19,7 @@ The same thing happens digitally: PDFs attached to emails, photos of receipts, d
 
 For every document, Steward:
 
-1. **Reads and classifies it.** Phone photos (including iPhone HEIC pictures) are straightened, cleaned up, and turned into searchable PDFs with OCR. A digital fingerprint catches duplicates, so nothing gets filed twice.
+1. **Reads and classifies it, from any device.** Steward is cross-platform: iPhone and iPad photos and scans (HEIC/HEIF, Files, Notes), Android photos and scans (JPG, PNG, WebP, Google Drive, Samsung, and Pixel scans), desktop scanner files (PDF, TIFF), computer files, email attachments, and web-portal downloads are all straightened, cleaned up, and turned into searchable PDFs with OCR. A digital fingerprint catches duplicates, so nothing gets filed twice.
 2. **Explains it in one plain sentence.** You get a short précis: what the document is and what was done, or what still needs doing.
    *Example: "Vehicle registration renewal notice from the state motor vehicle agency, due March 31; filed under Vehicles, reminder set for March 10, renewal prepared for your approval."*
 3. **Takes care of it.** Steward does the safe, reversible work right away: filing, indexing, drafting a reply, filling in a form, gathering what a renewal needs, and setting reminders. Anything that moves money, files something official, signs, or sends a message to someone else **always waits for your explicit approval**.
@@ -30,6 +30,10 @@ For every document, Steward:
 ## Quiet by design
 
 Steward keeps interruptions low. A single weekly digest summarizes new documents and upcoming deadlines, and it stays silent when nothing is new. Urgent deadlines get their own targeted reminder. When Steward isn't sure how you want something handled, it asks one simple question, and your answer becomes a standing rule, so you aren't asked the same thing twice.
+
+## Gets better over time
+
+Steward includes an **Innovation Scout**. Once a month, it looks for better ways to handle documents — improvements in OCR, filing, memory and search, automation, related bots (including updates in the `smallsteps-works` repositories), and broader agent tooling. It checks each idea against your setup and a security screen, quietly adopts safe internal improvements and records them in a changelog, and proposes bigger upgrades to you before changing anything you rely on.
 
 ## Private by default
 

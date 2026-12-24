@@ -43,13 +43,14 @@ The bot takes a non-destructive backup first, keeps everything you already have,
 
 | Step | What Happens |
 |---|---|
-| **1. Intake** | Accepts phone photos (including HEIC), scans, PDFs, emails, and portal downloads. Straightens and cleans photos, runs OCR to make a **searchable PDF**, and computes a **SHA-256 fingerprint** so the same document is never filed twice. |
+| **1. Intake (cross-platform)** | Accepts documents from **iPhone/iPad** (HEIC/HEIF, Files and Notes scans), **Android** (JPG/PNG/WebP, Google Drive, Samsung, and Pixel scan PDFs), **desktop scanners** (PDF/TIFF), computer files, **email attachments**, and **web portals**. Straightens and cleans photos, converts everything into a **searchable PDF** with OCR, and computes a **SHA-256 fingerprint** so the same document is never filed twice. |
 | **2. Classify** | Decides the document type (bill, notice, contract, registration, insurance, legal, medical, tax, correspondence, and so on), which entity it belongs to (personal, a business, a household member), and the sender. |
 | **3. Explain** | Writes a **one-sentence, plain-English précis**: what the document is and what was done or still needs to be done. |
 | **4. Act** | Takes care of the document's requirements as far as safely possible. Reversible work (filing, indexing, drafting replies, preparing forms, setting reminders) happens right away. Payments, filings, signatures, and messages to other people **always wait for your explicit approval**. |
 | **5. Follow up** | Sets a logical follow-up schedule for anything with a due date, expiry, renewal, response deadline, or pending outcome. |
 | **6. File** | Saves the file by **month and year** under numbered topic categories, with a standard filename, kept separate per entity. Existing bills and tax receipts stay where they are and are linked, not duplicated. |
 | **7. Remember** | Stores the full structured tracking record (date/time received and processed, source, category, topics and keywords, action taken, status, follow-up, file location, and more) in a searchable local index and system memory — not just the one-sentence précis. |
+| **8. Improve itself** | A monthly **Innovation Scout** looks for better document-workflow, OCR, memory, and automation ideas (including updates in `smallsteps-works` repositories and broader agent tooling), adopts safe internal improvements with a changelog, and proposes larger upgrades to you. |
 
 ---
 
@@ -62,6 +63,7 @@ The bot takes a non-destructive backup first, keeps everything you already have,
 | [templates/document-record-schema.json](templates/document-record-schema.json) | JSON Schema for the structured document-tracking record | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/document-record-schema.json) |
 | [templates/monthly-precis-template.md](templates/monthly-precis-template.md) | Template for the monthly précis log (`YYYY-MM.md`) | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/monthly-precis-template.md) |
 | [templates/standing-rules-template.md](templates/standing-rules-template.md) | Template for standing rules learned from your answers | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/standing-rules-template.md) |
+| [CHANGELOG.md](CHANGELOG.md) | Version history of this public blueprint | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/CHANGELOG.md) |
 | [templates/categories.md](templates/categories.md) | Starter numbered category lists (personal and business) | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/templates/categories.md) |
 | [scripts/steward_index.py](scripts/steward_index.py) | Small standard-library Python tool: SQLite full-text index, duplicate check, search, and monthly précis generation | [Raw](https://raw.githubusercontent.com/smallsteps-works/grok-bot-steward/main/scripts/steward_index.py) |
 
