@@ -55,11 +55,11 @@ Many documents point to an online account. When that happens, Steward:
 
 ## Quiet by design
 
-Steward keeps interruptions low. A single weekly digest summarizes new documents and upcoming deadlines, and it stays silent when nothing is new. Urgent deadlines get their own targeted reminder. When Steward isn't sure how you want something handled, it asks one simple question, and your answer becomes a standing rule, so you aren't asked the same thing twice.
+Steward keeps interruptions low. A single weekly digest summarizes new documents and upcoming deadlines, and it stays silent when nothing is new. Urgent deadlines get their own targeted reminder. When Steward is waiting on someone else, it tells a real reply apart from an automatic out-of-office message, flags the thread if the promised date passes or 5 business days go by, and drafts a polite follow-up for you to approve. It never sends anything on its own. It also works efficiently behind the scenes, checking only what's new and preferring direct connections over browser sessions. When Steward isn't sure how you want something handled, it asks one simple question, and your answer becomes a standing rule, so you aren't asked the same thing twice.
 
 ## Gets better over time
 
-Steward includes an **Innovation Scout**. Once a month, it looks for better ways to handle documents — improvements in OCR, filing, memory and search, automation, related bots (including updates in the `smallsteps-works` repositories), and broader agent tooling. It checks each idea against your setup and a security screen, quietly adopts safe internal improvements and records them in a changelog, and proposes bigger upgrades to you before changing anything you rely on.
+Steward includes an **Innovation Scout**. Once a month, it looks for better ways to handle documents — improvements in OCR, filing, memory and search, automation, related bots (including updates in the `smallsteps-works` repositories), and broader agent tooling. It checks each idea against your setup and a security screen, quietly adopts safe internal improvements and records them in a changelog, and proposes bigger upgrades to you before changing anything you rely on. Before adopting any third-party skill, script, or tool, it runs a supply-chain security screen that checks where it came from, what it can access, and whether it contains hidden instructions, and it never installs unvetted add-ons silently.
 
 ## Private by default
 
@@ -67,7 +67,9 @@ Steward records only the last four digits of account or ID numbers, keeps sensit
 
 ## Works with your other bots
 
-If you also run the Bookkeeping Accountant Grok Bot, Steward hands bills, receipts, and tax documents to it and links to where they are filed. Calendar, email follow-up, and other specialist bots can own their part of a document's follow-up, and Steward records who is handling what so two bots never chase the same item.
+If you also run the Bookkeeping Accountant Grok Bot, Steward hands bills, receipts, and tax documents to it and links to where they are filed. Calendar, email follow-up, and other specialist bots can own their part of a document's follow-up, and Steward records who is handling what so two bots never chase the same item. The same goes for personal finance, subscriptions, licensing, property, keep-alive logins, and backup bots. When Steward needs a status update, it checks shared memory first, then the other bot's history, then asks that bot, and asks you only as a last resort.
+
+Steward can also cross-log durable references, such as warranties, serial numbers, insurance policies, deeds, and legal documents, into an important-records index if you keep one. For opportunities, vendor quotes, and renewal offers, it checks for discounts and better prices, using a shopping or pricing bot if you have one. It can flag portals at risk of going dormant and renewals or price increases worth reviewing, while respecting services you chose to keep.
 
 ---
 

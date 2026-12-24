@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.5 — 2026-12-24
+- Generic specialist-bot routing map (accounting/bookkeeping, personal finance, receipts/tax, subscription cancellation, email follow-ups, calendar/reminders, licensing/compliance, mortgage/property, keep-alive logins, backup/encryption, inventions/patents), recording the owning bot so two bots never chase the same item.
+- Important-records cross-log for durable reference items (warranties, serial numbers, vehicles, property deeds, insurance policies, legal documents, non-secret IDs) when the user keeps a central index.
+- Smart follow-up and reply detection: real replies separated from auto-replies/out-of-office messages; "waiting on them" threads flagged stale after the promised date or 5 business days; polite follow-up nudges drafted for approval, never auto-sent.
+- Used verification-code cleanup marker: a non-secret "OTP used" note referencing only the email message ID, never the code, so inbox cleanup can trash expired code emails.
+- Keep-alive portal flags (portal and Vault entry name only) and subscription-review tags for renewals and price increases, respecting services the user chose to keep.
+- Discount and price-comparison checks for opportunity documents, vendor quotes, and renewal offers, delegated to a shopping/pricing bot if present.
+- Usage discipline: per-source watermarks, event triggers over polling, silent empty sweeps, connectors over browser sessions, and status checks in order: shared memory, owning bot's transcript, owning bot, user last.
+- Supply-chain vetting for the Innovation Scout: provenance, permissions, network/file access, and hidden instructions checked before adopting third-party skills, scripts, or tools; no silent installs of unvetted skills.
+- Manual version set to v1.5; README and article updated.
+
 ## v1.4 — 2026-12-24
 - Portal logins saved to the Vault: when a document references an online portal or account and no login is saved yet, and portal access helps fulfill requirements or manage future documents, Steward prompts the user securely for the login and saves it to the Vault. Passwords are never stored in notes, memory, or files.
 - Bot-friendly 2FA: when setting up or updating portal accounts with user approval, two-factor authentication is set to email where possible, or to text message (SMS) if the user has a Mac, for automatic login ability.
